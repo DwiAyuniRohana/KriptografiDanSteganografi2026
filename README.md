@@ -1,7 +1,5 @@
-# LiveShop Secure
-### Simulasi CRUD MySQL untuk Platform Live Commerce & Afiliasi Kreator dengan Kriptografi Stream XOR
-
 Tugas Sesi 6 – Implementasi Kriptografi.
+### Simulasi CRUD MySQL untuk Platform Live Commerce & Afiliasi Kreator dengan Kriptografi Stream XOR
 
 ## 1. Studi Kasus
 Live commerce (belanja lewat siaran langsung kreator) kini menjadi salah satu motor
@@ -88,31 +86,3 @@ python main.py
 ```
 Kunci rahasia data sampel: **`liveshop2026`**.
 Variabel opsional: `DB_HOST`, `DB_PORT`, `DB_NAME` (default `db_liveshop`).
-
-## 8. Skenario Demo (untuk laporan/screenshot)
-1. Menu **7** → pesanan tampil terdekripsi, HP disamarkan. Isi `1` untuk detail lengkap.
-2. Menu **13** → isi database berupa hex acak (tidak terbaca).
-3. Menu **6** → checkout produk 2 (Headset) qty 2. Menu **4** → stok berkurang.
-4. Coba checkout qty `100000` → ditolak karena stok tidak cukup (anti overselling).
-5. Menu **8** → cari pembeli dengan format HP berbeda (`+62 813-5550-0101`).
-6. Menu **10** → ubah status `DIPROSES → SELESAI` (ditolak), lalu `DIKIRIM → SELESAI`
-   (komisi otomatis). Menu **12** → laporan komisi bertambah.
-7. Batalkan pesanan lain (menu **10** → BATAL), stok kembali, lalu hapus (menu **11**).
-8. **Simulasi serangan** di MySQL: ubah status paksa agar komisi "terpicu":
-   ```sql
-   USE db_liveshop;
-   UPDATE pesanan SET status = 'SELESAI' WHERE id = 4;
-   ```
-   Jalankan menu **14** → pesanan #4 `TIDAK VALID`; menu 10 pada #4 ditolak.
-9. Jalankan ulang dengan kunci yang salah → semua pesanan `TIDAK VALID`.
-
-## 9. Membuat Ulang Dump
-```bash
-mysqldump -u root -p db_liveshop > database.sql
-```
-
-## 10. Catatan Keamanan
-Dibuat untuk pembelajaran. Pada sistem produksi gunakan AES-GCM atau ChaCha20-Poly1305
-dan manajemen kunci terpisah (KMS/HSM). Jangan pernah memakai ulang pasangan
-(kunci, nonce) pada stream cipher; aplikasi ini membuat nonce acak baru tiap enkripsi.
-Data sampel (nama, HP, rekening) adalah data fiktif.
