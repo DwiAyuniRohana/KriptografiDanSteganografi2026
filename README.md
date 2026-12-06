@@ -89,6 +89,4 @@ mysql -u root -p < database.sql
 # Windows CMD:        set DB_USER=root & set DB_PASSWORD=password_anda
 
 python main.py
-```
-Kunci rahasia data sampel: **`liveshop2026`**.
-Variabel opsional: `DB_HOST`, `DB_PORT`, `DB_NAME` (default `db_liveshop`).
+
