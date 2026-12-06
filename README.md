@@ -1,7 +1,9 @@
 Tugas Sesi 6 – Implementasi Kriptografi.
 
 Nama Lengkap: Dwi Ayuni Rohana
+
 NIM: 250401020173
+
 Kelas: IF505
 ### Simulasi CRUD MySQL untuk Platform Live Commerce & Afiliasi Kreator dengan Kriptografi Stream XOR
 
